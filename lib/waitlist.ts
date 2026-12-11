@@ -4,8 +4,33 @@
  */
 
 export const UFS = [
-  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG",
-  "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+  "AC",
+  "AL",
+  "AP",
+  "AM",
+  "BA",
+  "CE",
+  "DF",
+  "ES",
+  "GO",
+  "MA",
+  "MT",
+  "MS",
+  "MG",
+  "PA",
+  "PB",
+  "PR",
+  "PE",
+  "PI",
+  "RJ",
+  "RN",
+  "RS",
+  "RO",
+  "RR",
+  "SC",
+  "SP",
+  "SE",
+  "TO",
 ] as const;
 
 export type UF = (typeof UFS)[number];
@@ -17,8 +42,7 @@ export type WaitlistData = {
 };
 
 export type ValidationResult =
-  | { ok: true; data: WaitlistData }
-  | { ok: false; error: string };
+  { ok: true; data: WaitlistData } | { ok: false; error: string };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_EMAIL = 254;
@@ -31,7 +55,8 @@ export function validateWaitlistInput(input: unknown): ValidationResult {
 
   const { nome, email, uf, consentimento } = input as Record<string, unknown>;
 
-  const emailLimpo = typeof email === "string" ? email.trim().toLowerCase() : "";
+  const emailLimpo =
+    typeof email === "string" ? email.trim().toLowerCase() : "";
   if (!emailLimpo) {
     return { ok: false, error: "Informe seu e-mail." };
   }
@@ -63,5 +88,8 @@ export function validateWaitlistInput(input: unknown): ValidationResult {
     ufLimpa = candidata as UF;
   }
 
-  return { ok: true, data: { nome: nomeLimpo, email: emailLimpo, uf: ufLimpa } };
+  return {
+    ok: true,
+    data: { nome: nomeLimpo, email: emailLimpo, uf: ufLimpa },
+  };
 }

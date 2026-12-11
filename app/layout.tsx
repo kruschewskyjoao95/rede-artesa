@@ -48,8 +48,8 @@ export default function RootLayout({
         <footer className="site-footer">
           <div className="container">
             <p>
-              A {SITE.name} é um projeto comunitário em construção. O fórum ainda
-              não está aberto.
+              A {SITE.name} é um projeto comunitário em construção. O fórum
+              ainda não está aberto.
             </p>
             <ul>
               <li>

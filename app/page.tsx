@@ -116,17 +116,15 @@ export default function HomePage() {
           <h2>Em que ponto estamos</h2>
           <p>
             Esta é a primeira fase do projeto: pesquisa e validação. O fórum
-            ainda não existe. Antes de escrever o código, queremos ouvir
-            artesãs para entender o que mais importa.
+            ainda não existe. Antes de escrever o código, queremos ouvir artesãs
+            para entender o que mais importa.
           </p>
           <h3>Como participar</h3>
           <ol className="passos">
+            <li>Entre na lista de espera para saber quando o fórum abrir.</li>
             <li>
-              Entre na lista de espera para saber quando o fórum abrir.
-            </li>
-            <li>
-              Converse com a gente em uma entrevista de cerca de 30 minutos,
-              por vídeo, áudio ou mensagem.
+              Converse com a gente em uma entrevista de cerca de 30 minutos, por
+              vídeo, áudio ou mensagem.
             </li>
             <li>
               Contribua com código, design, pesquisa ou revisão de textos.

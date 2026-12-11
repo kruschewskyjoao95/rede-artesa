@@ -37,12 +37,14 @@ export default function WaitlistForm() {
         formulario.reset();
         setStatus("sucesso");
         setMensagem(
-          corpo.mensagem ?? "Você está na lista de espera. Obrigada por se cadastrar!",
+          corpo.mensagem ??
+            "Você está na lista de espera. Obrigada por se cadastrar!",
         );
       } else {
         setStatus("erro");
         setMensagem(
-          corpo.erro ?? "Não foi possível enviar agora. Tente de novo em instantes.",
+          corpo.erro ??
+            "Não foi possível enviar agora. Tente de novo em instantes.",
         );
       }
     } catch {
@@ -58,7 +60,13 @@ export default function WaitlistForm() {
       <form onSubmit={enviar} hidden={status === "sucesso"}>
         <div className="field">
           <label htmlFor="nome">Seu nome (opcional)</label>
-          <input id="nome" name="nome" type="text" autoComplete="name" maxLength={80} />
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            autoComplete="name"
+            maxLength={80}
+          />
         </div>
 
         <div className="field">
@@ -111,10 +119,20 @@ export default function WaitlistForm() {
         {/* Campo isca: fica fora da tela e só é preenchido por robôs. */}
         <div className="campo-isca" aria-hidden="true">
           <label htmlFor="site">Não preencha este campo</label>
-          <input id="site" name="site" type="text" tabIndex={-1} autoComplete="off" />
+          <input
+            id="site"
+            name="site"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
         </div>
 
-        <button className="button" type="submit" disabled={status === "enviando"}>
+        <button
+          className="button"
+          type="submit"
+          disabled={status === "enviando"}
+        >
           {status === "enviando" ? "Enviando…" : "Entrar na lista de espera"}
         </button>
       </form>

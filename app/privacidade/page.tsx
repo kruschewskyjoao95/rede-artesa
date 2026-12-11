@@ -71,8 +71,8 @@ export default function PrivacidadePage() {
       <h2>Por quanto tempo guardamos</h2>
       <p>
         Seu e-mail fica na lista até você pedir para sair ou até seis meses
-        depois da abertura da plataforma, o que acontecer primeiro. Depois disso,
-        os dados são apagados.
+        depois da abertura da plataforma, o que acontecer primeiro. Depois
+        disso, os dados são apagados.
       </p>
 
       <h2>Com quem compartilhamos</h2>
@@ -101,9 +101,9 @@ export default function PrivacidadePage() {
 
       <h2>Alterações</h2>
       <p>
-        Se este aviso mudar, a data de atualização no topo será alterada. Mudanças
-        que afetem a finalidade do tratamento serão avisadas por e-mail antes de
-        valerem.
+        Se este aviso mudar, a data de atualização no topo será alterada.
+        Mudanças que afetem a finalidade do tratamento serão avisadas por e-mail
+        antes de valerem.
       </p>
     </article>
   );

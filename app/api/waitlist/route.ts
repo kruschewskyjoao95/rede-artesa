@@ -11,7 +11,9 @@ const acessos = new Map<string, number[]>();
 
 function excedeuLimite(chave: string): boolean {
   const agora = Date.now();
-  const recentes = (acessos.get(chave) ?? []).filter((t) => agora - t < JANELA_MS);
+  const recentes = (acessos.get(chave) ?? []).filter(
+    (t) => agora - t < JANELA_MS,
+  );
 
   if (recentes.length >= LIMITE_POR_MINUTO) {
     acessos.set(chave, recentes);
@@ -36,7 +38,9 @@ function ehChavePublica(chave: string): boolean {
   if (partes.length !== 3) return false;
 
   try {
-    const conteudo = JSON.parse(Buffer.from(partes[1], "base64url").toString("utf8"));
+    const conteudo = JSON.parse(
+      Buffer.from(partes[1], "base64url").toString("utf8"),
+    );
     return conteudo.role === "anon";
   } catch {
     return false;
@@ -49,7 +53,9 @@ function respostaDeFalha(semConexao: boolean) {
       ? " Verifique se o Supabase local está rodando (npx supabase start)."
       : "";
   return NextResponse.json(
-    { erro: `Não foi possível registrar agora. Tente de novo em instantes.${dica}` },
+    {
+      erro: `Não foi possível registrar agora. Tente de novo em instantes.${dica}`,
+    },
     { status: 500 },
   );
 }
@@ -60,14 +66,20 @@ const SUCESSO =
 export async function POST(request: Request) {
   const tamanho = Number(request.headers.get("content-length") ?? 0);
   if (tamanho > MAX_BODY_BYTES) {
-    return NextResponse.json({ erro: "Requisição grande demais." }, { status: 413 });
+    return NextResponse.json(
+      { erro: "Requisição grande demais." },
+      { status: 413 },
+    );
   }
 
   let corpo: unknown;
   try {
     corpo = await request.json();
   } catch {
-    return NextResponse.json({ erro: "Não foi possível ler o formulário." }, { status: 400 });
+    return NextResponse.json(
+      { erro: "Não foi possível ler o formulário." },
+      { status: 400 },
+    );
   }
 
   // Campo isca preenchido: provavelmente é robô. Respondemos como se tivesse dado certo.
@@ -84,7 +96,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ erro: validacao.error }, { status: 400 });
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "desconhecido";
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "desconhecido";
   if (excedeuLimite(ip)) {
     return NextResponse.json(
       { erro: "Muitos envios seguidos. Aguarde um minuto e tente de novo." },
@@ -140,7 +154,10 @@ export async function POST(request: Request) {
   // 23505 = e-mail já cadastrado. A resposta é a mesma para não revelar quem está na lista.
   if (error && error.code !== "23505") {
     // Erros do Postgres sempre têm código; a biblioteca devolve código vazio quando a rede falha.
-    console.error("[lista de espera] falha ao gravar:", error.code || error.message);
+    console.error(
+      "[lista de espera] falha ao gravar:",
+      error.code || error.message,
+    );
     return respostaDeFalha(error.code === "");
   }
 

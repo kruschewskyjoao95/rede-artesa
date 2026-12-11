@@ -12,18 +12,18 @@ Preencher ao final das entrevistas. Este documento fecha o marco 1.1 e alimenta 
 ## As 3 principais dores
 
 | Dor | Quantas pessoas mencionaram | Exemplo de fala |
-|-----|-----------------------------|-----------------|
-| 1. | | |
-| 2. | | |
-| 3. | | |
+| --- | --------------------------- | --------------- |
+| 1.  |                             |                 |
+| 2.  |                             |                 |
+| 3.  |                             |                 |
 
 ## Funcionalidades mais valorizadas
 
 | Funcionalidade | Quantas pessoas mencionaram | Observações |
-|----------------|-----------------------------|-------------|
-| 1. | | |
-| 2. | | |
-| 3. | | |
+| -------------- | --------------------------- | ----------- |
+| 1.             |                             |             |
+| 2.             |                             |             |
+| 3.             |                             |             |
 
 ## O que não construir agora
 
