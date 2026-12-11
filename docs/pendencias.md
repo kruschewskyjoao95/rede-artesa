@@ -2,14 +2,18 @@
 
 Itens que dependem de quem mantém o projeto e precisam ser resolvidos antes de publicar. Quem contribui não deve decidir nenhum deles sem combinar.
 
-| Item | Onde aparece | Situação |
-|------|--------------|----------|
-| Nome definitivo do projeto (hoje: "Rede Artesã", nome de trabalho) | README, ROADMAP, `lib/site.ts`, `package.json` | Pendente. Verificar se o nome já é usado por outra iniciativa. |
-| E-mail de contato do projeto | `lib/site.ts` (`SITE.contactEmail`), `CODE_OF_CONDUCT.md` | Resolvida em 11/12/2026 com o e-mail público do perfil no GitHub. Trocar por um e-mail próprio do projeto quando existir. |
-| URL do repositório no GitHub | `lib/site.ts` (`SITE.repoUrl`) | Resolvida em 11/12/2026: https://github.com/kruschewskyjoao95/rede-artesa |
-| Titular da licença | `LICENSE` | Pendente. Hoje está em nome das pessoas contribuintes; confirmar se deve ser uma pessoa física, jurídica ou o nome do projeto. |
-| Prazo de retenção dos e-mails da lista de espera (proposta: 6 meses após o lançamento) | `app/privacidade/page.tsx` | Proposta, aguardando confirmação. |
-| Faixa de idade permitida na plataforma | `app/privacidade/page.tsx` (lista: 18+) | Pendente para a Fase 2. |
-| Região de hospedagem do Supabase | `app/privacidade/page.tsx` | Pendente. Escolher a região mais próxima do Brasil e registrar no aviso. |
-| Nomes e links das iniciativas citadas como inspiração | README | Pendente. Confirmar "Sawaka — Artisans Social Network", "Confraria da Arte" e "Kalpana AI". |
-| Pessoas responsáveis por cada marco | ROADMAP | Pendente. Definir na primeira revisão. |
+| Item                                                                                   | Onde aparece                                              | Situação                                                                                                                       |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Nome definitivo do projeto (hoje: "Rede Artesã", nome de trabalho)                     | README, ROADMAP, `lib/site.ts`, `package.json`            | Pendente. Verificar se o nome já é usado por outra iniciativa.                                                                 |
+| E-mail de contato do projeto                                                           | `lib/site.ts` (`SITE.contactEmail`), `CODE_OF_CONDUCT.md` | Resolvida em 11/12/2026 com o e-mail público do perfil no GitHub. Trocar por um e-mail próprio do projeto quando existir.      |
+| URL do repositório no GitHub                                                           | `lib/site.ts` (`SITE.repoUrl`)                            | Resolvida em 11/12/2026: https://github.com/kruschewskyjoao95/rede-artesa                                                      |
+| Titular da licença                                                                     | `LICENSE`                                                 | Pendente. Hoje está em nome das pessoas contribuintes; confirmar se deve ser uma pessoa física, jurídica ou o nome do projeto. |
+| Prazo de retenção dos e-mails da lista de espera (proposta: 6 meses após o lançamento) | `app/privacidade/page.tsx`                                | Proposta, aguardando confirmação.                                                                                              |
+| Faixa de idade permitida na plataforma                                                 | `app/privacidade/page.tsx` (lista: 18+)                   | Pendente para a Fase 2.                                                                                                        |
+| Região de hospedagem do Supabase                                                       | `app/privacidade/page.tsx`                                | Pendente. Escolher a região mais próxima do Brasil e registrar no aviso.                                                       |
+| Nomes e links das iniciativas citadas como inspiração                                  | README                                                    | Pendente. Confirmar "Sawaka — Artisans Social Network", "Confraria da Arte" e "Kalpana AI".                                    |
+| Pessoas responsáveis por cada marco                                                    | ROADMAP                                                   | Pendente. Definir na primeira revisão.                                                                                         |
+| Semântica da curtida: vale para tópicos, comentários ou os dois?                       | [ADR 0002](./adr/0002-modelo-dados.md)                    | Proposta: vale para os dois, com um botão só (sem "gostei" e "amei"). Confirmar com as entrevistas.                            |
+| Seguir é direto ou passa por pedido de aprovação?                                      | [ADR 0002](./adr/0002-modelo-dados.md)                    | Proposta: seguir direto, como em qualquer rede, com o bloqueio como única proteção. Confirmar com as entrevistas.              |
+| Quem modera no MVP: só a pessoa administradora?                                        | ROADMAP (2.4)                                             | Proposta: só admin na Fase 2; moderação comunitária fica na Fase 4. Confirmar quem assume a fila.                              |
+| O fórum aceita fotos no MVP?                                                           | [ADR 0002](./adr/0002-modelo-dados.md)                    | Proposta: não, só texto; avatar sim, via Storage. Fotos exigem moderação de imagem e mudam o custo do MVP.                     |

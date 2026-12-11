@@ -12,6 +12,7 @@ A **Rede Artesã** nasce para preencher essa lacuna: uma rede social de nicho, c
 
 - tirar dúvidas sobre técnicas, materiais e precificação;
 - compartilhar seus trabalhos e processos criativos;
+- curtir o trabalho de outras artesãs e acompanhar as que você segue;
 - fazer amizades e construir uma rede de apoio profissional;
 - aprender juntas, em um ambiente seguro e moderado.
 
@@ -23,27 +24,34 @@ O projeto é open source e se inspira em iniciativas como a **Sawaka — Artisan
 
 O projeto está na **Fase 1 — Fundação e Validação** do [roadmap](./ROADMAP.md). O fórum ainda não existe: antes de escrever código, estamos ouvindo artesãs para entender o que mais importa.
 
-| O que já existe | Onde |
-|----------------|------|
-| Roadmap com fases, marcos e critérios de sucesso | [ROADMAP.md](./ROADMAP.md) |
-| Decisão de stack (Next.js + Supabase) | [docs/adr/0001-stack.md](./docs/adr/0001-stack.md) |
-| Roteiro e modelos para as entrevistas com artesãs | [docs/pesquisa/](./docs/pesquisa/) |
-| Landing page com lista de espera | `app/` |
-| Guia de contribuição e código de conduta | [CONTRIBUTING.md](./CONTRIBUTING.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
+O produto é uma **comunidade**: fórum com perfis, curtidas e rede de conexões, já com moderação, denúncia e bloqueio. A landing page é só a porta de entrada da Fase 1 — a lista de espera que permite validar antes de construir.
+
+| O que já existe                                                                                      | Onde                                                                             |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Roadmap com fases, marcos e critérios de sucesso                                                     | [ROADMAP.md](./ROADMAP.md)                                                       |
+| Decisão de stack (Next.js + Supabase)                                                                | [docs/adr/0001-stack.md](./docs/adr/0001-stack.md)                               |
+| Modelo de dados do MVP (usuárias, tópicos, comentários, curtidas, seguimentos, bloqueios, denúncias) | [docs/adr/0002-modelo-dados.md](./docs/adr/0002-modelo-dados.md)                 |
+| Roteiro e modelos para as entrevistas com artesãs                                                    | [docs/pesquisa/](./docs/pesquisa/)                                               |
+| Landing page com lista de espera                                                                     | `app/`                                                                           |
+| Guia de contribuição e código de conduta                                                             | [CONTRIBUTING.md](./CONTRIBUTING.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
 
 O que falta na Fase 1: realizar as entrevistas, configurar o Supabase, publicar a landing page e coletar os primeiros e-mails.
 
 ## ✨ O que será construído
 
-| Funcionalidade | Descrição | Fase |
-|----------------|-----------|------|
-| **Privacidade e LGPD no cadastro** | Política de privacidade, termos de uso, consentimento e exclusão de conta | 2 |
-| **Perfil de artesã** | Foto, bio, especialidades (crochê, cerâmica, bordado etc.) e links para redes sociais ou loja | 2 |
-| **Fórum de discussão** | Tópicos e comentários organizados por categorias temáticas | 2 |
-| **Busca** | Pesquisa por palavras-chave em tópicos e comentários | 2 |
-| **Moderação e denúncias** | Denúncia de conteúdo e fila de moderação | 2 |
-| **Mensagens diretas** | Conversas privadas, com bloqueio e denúncia | 3 |
-| **Notificações** | Avisos de respostas, menções e mensagens | 3 |
+| Funcionalidade                      | Descrição                                                                                     | Fase |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- | ---- |
+| **Privacidade e LGPD no cadastro**  | Política de privacidade, termos de uso, consentimento e exclusão de conta                     | 2    |
+| **Perfil de artesã**                | Foto, bio, especialidades (crochê, cerâmica, bordado etc.) e links para redes sociais ou loja | 2    |
+| **Fórum de discussão**              | Tópicos e comentários organizados por categorias temáticas                                    | 2    |
+| **Curtir**                          | Reação em tópicos e comentários                                                               | 2    |
+| **Seguir**                          | Seguir outras artesãs e listar o conteúdo de quem se segue                                    | 2    |
+| **Bloqueio, moderação e denúncias** | Bloqueio entre artesãs, denúncia de conteúdo e de perfil e fila de moderação                  | 2    |
+| **Busca**                           | Pesquisa por palavras-chave em tópicos e comentários                                          | 2    |
+| **Feed de atividades**              | Página inicial com tópicos recentes, populares e de quem você segue                           | 3    |
+| **Mensagens diretas**               | Conversas privadas, com bloqueio e denúncia                                                   | 3    |
+| **Notificações**                    | Avisos de respostas, menções e mensagens                                                      | 3    |
+| **Selos de participação**           | Distinções por colaboração (ex.: "Primeira Ajuda", "Artesã Ativa")                            | 3    |
 
 A lista completa de fases e entregáveis está no [ROADMAP.md](./ROADMAP.md).
 
@@ -58,13 +66,13 @@ Os princípios estão detalhados no [roadmap](./ROADMAP.md#-princípios-que-vale
 
 ## 🛠️ Stack
 
-| Camada | Tecnologia | Por quê |
-|--------|------------|---------|
-| **Frontend** | [Next.js 16](https://nextjs.org/) (App Router) + TypeScript | Renderização no servidor, bom desempenho em celulares e ecossistema maduro |
-| **Backend e banco** | [Supabase](https://supabase.com/) (PostgreSQL, Auth, Storage, Row Level Security) | Banco, autenticação, arquivos e permissões num só lugar |
-| **Hospedagem** | [Vercel](https://vercel.com/) + Supabase | Publicação simples e plano gratuito suficiente para o início |
-| **Estilos** | CSS puro | Pacote pequeno e controle total |
-| **Banco local** | [Supabase CLI](https://supabase.com/docs/guides/local-development) + Docker | Mesmo banco do produção, rodando na própria máquina |
+| Camada              | Tecnologia                                                                        | Por quê                                                                    |
+| ------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Frontend**        | [Next.js 16](https://nextjs.org/) (App Router) + TypeScript                       | Renderização no servidor, bom desempenho em celulares e ecossistema maduro |
+| **Backend e banco** | [Supabase](https://supabase.com/) (PostgreSQL, Auth, Storage, Row Level Security) | Banco, autenticação, arquivos e permissões num só lugar                    |
+| **Hospedagem**      | [Vercel](https://vercel.com/) + Supabase                                          | Publicação simples e plano gratuito suficiente para o início               |
+| **Estilos**         | CSS puro                                                                          | Pacote pequeno e controle total                                            |
+| **Banco local**     | [Supabase CLI](https://supabase.com/docs/guides/local-development) + Docker       | Mesmo banco do produção, rodando na própria máquina                        |
 
 A decisão e as alternativas descartadas estão no [ADR 0001](./docs/adr/0001-stack.md).
 
@@ -134,6 +142,7 @@ rede-artesa/
 │   └── WaitlistForm.tsx          # Formulário da lista de espera
 ├── docs/
 │   ├── adr/0001-stack.md         # Decisão da stack
+│   ├── adr/0002-modelo-dados.md  # Modelo de dados do MVP (comunidade)
 │   ├── pesquisa/                 # Roteiro e modelos das entrevistas
 │   └── pendencias.md             # Decisões em aberto
 ├── lib/
@@ -159,7 +168,7 @@ rede-artesa/
 
 ## 🧪 Testes e qualidade
 
-Nesta fase, a verificação é `npm run lint` e `npm run build`. Ainda não há testes automatizados. Eles entram na Fase 2, começando por autenticação e permissões (políticas de RLS), que são o que protege os dados das usuárias.
+Nesta fase, a verificação é `npm run lint` e `npm run build`. Ainda não há testes automatizados. Eles entram na Fase 2, começando por autenticação e permissões (políticas de RLS), que são o que protege os dados das usuárias. O esquema que essas políticas vão proteger está no [ADR 0002](./docs/adr/0002-modelo-dados.md).
 
 ## 🤝 Como contribuir
 
