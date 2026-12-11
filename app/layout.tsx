@@ -28,12 +28,34 @@ const publicSans = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
+/**
+ * Endereço público do site. O Open Graph e o Twitter card precisam de URLs
+ * absolutas para o link aparecer com imagem quando alguém compartilha.
+ * Em desenvolvimento cai no localhost; em produção, defina
+ * NEXT_PUBLIC_SITE_URL (ver README).
+ */
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
   title: {
     default: `${SITE.name} — rede social para artesãs`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: SITE.name,
+    title: `${SITE.name} — rede social para artesãs`,
+    description: SITE.description,
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} — rede social para artesãs`,
+    description: SITE.description,
+  },
 };
 
 export const viewport: Viewport = {

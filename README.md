@@ -109,6 +109,8 @@ Preencha `.env.local` com a URL e a chave **anon public** do seu projeto no Supa
 
 > Nunca commite o arquivo `.env.local`. Ele já está no `.gitignore`.
 
+`NEXT_PUBLIC_SITE_URL` é a URL pública do site (ex.: `https://rede-artesa.vercel.app`). Ela alimenta o Open Graph e o Twitter card: sem ela, o link compartilhado no WhatsApp, Instagram ou LinkedIn sai sem imagem. Defina-a ao publicar.
+
 ### 4. Execute o projeto
 
 ```bash
