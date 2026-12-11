@@ -11,7 +11,6 @@ name: Verificação
 
 on:
   pull_request:
-    branches: [main]
 
 concurrency:
   group: verificacao-${{ github.ref }}
