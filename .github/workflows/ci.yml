@@ -1,0 +1,49 @@
+name: Verificação
+
+# Roda a cada push e pull request: é a rede de segurança do projeto.
+# `npm run lint` e `npm run typecheck` pegam erro de estilo e de tipo antes
+# do build; o build confirma que as rotas continuam compilando.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Lint, tipos, build e formatação
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Copiar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar dependências
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar pacotes
+        run: npm ci
+
+      - name: Verificar formatação
+        run: npm run format:check
+
+      - name: Verificar estilo
+        run: npm run lint
+
+      - name: Verificar tipos
+        run: npm run typecheck
+
+      - name: Verificar testes
+        run: npm test
+
+      - name: Compilar o site
+        run: npm run build

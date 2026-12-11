@@ -23,7 +23,7 @@ Siga o passo a passo do [README](./README.md#-como-rodar-localmente). Em resumo:
 1. **Abra uma issue** descrevendo o problema ou a ideia, e espere o retorno antes de investir tempo.
 2. **Crie uma branch** a partir de `main`: `git checkout -b tipo/descricao-curta` (ex.: `feat/busca-no-forum`, `docs/roteiro-entrevista`, `fix/formulario-lista`).
 3. **Faça mudanças pequenas e focadas.** Uma pull request resolve um assunto.
-4. **Verifique antes de enviar:** `npm run lint` e `npm run build` precisam passar.
+4. **Verifique antes de enviar:** `npm run lint`, `npm run typecheck`, `npm test` e `npm run build` precisam passar. É o mesmo que o GitHub Actions roda no pull request.
 5. **Abra a pull request** descrevendo o que mudou, por quê e como testar.
 
 ## Padrões
