@@ -7,7 +7,7 @@ Textos prontos para anunciar o projeto e a lista de espera. Antes de publicar, s
 A página precisa de hospedagem com servidor, porque a lista de espera grava no banco. Caminho sugerido, gratuito para este volume:
 
 1. Criar um projeto no Supabase e executar `supabase/migrations/20261211000000_waitlist.sql` no SQL Editor.
-2. Importar o repositório do GitHub na Vercel e cadastrar as variáveis `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+2. Importar o repositório do GitHub na Vercel e cadastrar as variáveis `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `NEXT_PUBLIC_SITE_URL` (a URL pública do site, usada para o link compartilhado ter imagem).
 3. Conferir o e-mail de contato em `lib/site.ts` (`SITE.contactEmail`) e publicar de novo.
 
 ## Mensagem curta (WhatsApp, grupos, Instagram)
