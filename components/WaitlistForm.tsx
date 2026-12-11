@@ -39,15 +39,18 @@ export default function WaitlistForm() {
       if (resposta.ok) {
         formulario.reset();
         setStatus("sucesso");
-        setSimulado(corpo.simulado === true);
+        const emSimulado = corpo.simulado === true;
+        setSimulado(emSimulado);
         setMensagem(
-          corpo.simulado === true
+          emSimulado
             ? "Este é um ambiente de teste: seu e-mail não foi gravado."
             : (corpo.mensagem ??
                 "Você está na lista de espera. Obrigada por se cadastrar!"),
         );
       } else {
         setStatus("erro");
+        // O aviso de teste só vale para o envio que o simulou.
+        setSimulado(false);
         setMensagem(
           corpo.erro ??
             "Não foi possível enviar agora. Tente de novo em instantes.",
@@ -55,6 +58,7 @@ export default function WaitlistForm() {
       }
     } catch {
       setStatus("erro");
+      setSimulado(false);
       setMensagem("Falha na conexão. Verifique a internet e tente de novo.");
     }
 
