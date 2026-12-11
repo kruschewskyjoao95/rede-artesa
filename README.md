@@ -96,7 +96,7 @@ npm install
 cp .env.example .env.local
 ```
 
-Preencha `.env.local` com a URL e a chave anônima do seu projeto no Supabase. Sem elas, o formulário da lista de espera funciona em modo simulado: ele responde como se tivesse gravado e mostra o registro no terminal do `npm run dev`. Isso serve apenas para testar a página.
+Preencha `.env.local` com a URL e a chave **anon public** do seu projeto no Supabase (em Project Settings → API). A chave `service_role` ignora as regras de segurança do banco, nunca deve ir para uma variável `NEXT_PUBLIC_` e a aplicação recusa funcionar com ela. Sem elas, o formulário da lista de espera funciona em modo simulado: ele responde como se tivesse gravado e mostra o registro no terminal do `npm run dev`. Isso serve apenas para testar a página.
 
 > Nunca commite o arquivo `.env.local`. Ele já está no `.gitignore`.
 

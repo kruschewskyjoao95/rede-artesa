@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type PostgrestError } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { validateWaitlistInput } from "@/lib/waitlist";
 
@@ -22,6 +22,36 @@ function excedeuLimite(chave: string): boolean {
   if (acessos.size > 5_000) acessos.clear();
   acessos.set(chave, recentes);
   return false;
+}
+
+/**
+ * Garante que a chave configurada é pública. A chave `service_role` ignora as regras
+ * de segurança do banco e nunca pode ficar numa variável `NEXT_PUBLIC_`.
+ */
+function ehChavePublica(chave: string): boolean {
+  if (chave.startsWith("sb_secret_")) return false;
+  if (chave.startsWith("sb_publishable_")) return true;
+
+  const partes = chave.split(".");
+  if (partes.length !== 3) return false;
+
+  try {
+    const conteudo = JSON.parse(Buffer.from(partes[1], "base64url").toString("utf8"));
+    return conteudo.role === "anon";
+  } catch {
+    return false;
+  }
+}
+
+function respostaDeFalha(semConexao: boolean) {
+  const dica =
+    semConexao && process.env.NODE_ENV === "development"
+      ? " Verifique se o Supabase local está rodando (npx supabase start)."
+      : "";
+  return NextResponse.json(
+    { erro: `Não foi possível registrar agora. Tente de novo em instantes.${dica}` },
+    { status: 500 },
+  );
 }
 
 const SUCESSO =
@@ -79,24 +109,39 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!ehChavePublica(anonKey)) {
+    console.error(
+      "[lista de espera] NEXT_PUBLIC_SUPABASE_ANON_KEY não é uma chave pública. Use a chave anon.",
+    );
+    return NextResponse.json(
+      { erro: "A lista de espera está com configuração inválida." },
+      { status: 503 },
+    );
+  }
+
   const supabase = createClient(url, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { error } = await supabase.from("waitlist").insert({
-    email: validacao.data.email,
-    nome: validacao.data.nome,
-    uf: validacao.data.uf,
-    consentimento: true,
-    consentido_em: new Date().toISOString(),
-  });
+
+  let error: PostgrestError | null;
+  try {
+    ({ error } = await supabase.from("waitlist").insert({
+      email: validacao.data.email,
+      nome: validacao.data.nome,
+      uf: validacao.data.uf,
+      consentimento: true,
+      consentido_em: new Date().toISOString(),
+    }));
+  } catch (falha) {
+    console.error("[lista de espera] falha de conexão:", falha);
+    return respostaDeFalha(true);
+  }
 
   // 23505 = e-mail já cadastrado. A resposta é a mesma para não revelar quem está na lista.
   if (error && error.code !== "23505") {
-    console.error("[lista de espera] falha ao gravar:", error.code);
-    return NextResponse.json(
-      { erro: "Não foi possível registrar agora. Tente de novo em instantes." },
-      { status: 500 },
-    );
+    // Erros do Postgres sempre têm código; a biblioteca devolve código vazio quando a rede falha.
+    console.error("[lista de espera] falha ao gravar:", error.code || error.message);
+    return respostaDeFalha(error.code === "");
   }
 
   return NextResponse.json({ mensagem: SUCESSO });
