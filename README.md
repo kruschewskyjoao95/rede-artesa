@@ -140,9 +140,11 @@ rede-artesa/
 │   ├── perguntas/[slug]/page.tsx # Página de uma pergunta
 │   ├── privacidade/page.tsx      # Aviso de privacidade da lista
 │   ├── fontes/                   # Fontes servidas pelo próprio projeto
+│   ├── fontes/og/                # Versões estáticas das fontes (imagem de compartilhamento)
 │   ├── globals.css               # Sistema visual
 │   ├── icon.svg                  # Ícone do site
 │   ├── layout.tsx                # Cabeçalho, rodapé e metadados
+│   ├── opengraph-image.tsx       # Imagem do link compartilhado
 │   └── page.tsx                  # Lista de perguntas e lista de espera
 ├── components/
 │   ├── AcoesPergunta.tsx         # Curtir, seguir e denunciar (avisos honestos)
@@ -163,7 +165,12 @@ rede-artesa/
 │   ├── config.jsonc              # Configuração do Supabase local
 │   ├── README.md                 # Guia da pasta (gerado pela CLI)
 │   └── migrations/               # Estrutura do banco, versionada
-├── .github/                      # Modelos de issue e pull request
+├── scripts/
+│   └── gerar-fontes-og.py        # Gera as fontes da imagem de compartilhamento
+├── tests/                        # Testes automatizados
+├── .github/
+│   ├── workflows/ci.yml          # Verificação automática de cada pull request
+│   └── ISSUE_TEMPLATE/           # Modelos de issue e pull request
 ├── .env.example                  # Exemplo de variáveis de ambiente
 ├── AGENTS.md                     # Guia para ferramentas de IA
 ├── DESIGN.md                     # Sistema de design: tokens, componentes e regras

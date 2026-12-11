@@ -15,6 +15,6 @@ export const SITE = {
    * próprio do projeto quando existir (veja docs/pendencias.md).
    */
   contactEmail: "joaokruschewsky@gmail.com",
-  /** PENDENTE: URL do repositório no GitHub. Vazio = o rodapé não mostra o link. */
+  /** URL do repositório no GitHub. Vazio = o rodapé não mostra o link. */
   repoUrl: "https://github.com/kruschewskyjoao95/rede-artesa",
 } as const;
