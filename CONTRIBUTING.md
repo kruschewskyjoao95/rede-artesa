@@ -10,7 +10,7 @@ O projeto está na Fase 1 do [roadmap](./ROADMAP.md): pesquisa e validação. As
 
 1. realizar as entrevistas com artesãs (roteiro em [`docs/pesquisa/`](./docs/pesquisa/));
 2. publicar o repositório e divulgar a lista de espera;
-3. manter a landing page funcionando e acessível.
+3. manter o site funcionando e acessível.
 
 Sugestões fora desse escopo são bem-vindas, mas podem ficar para as fases seguintes. Abra uma issue antes de começar a trabalhar, para alinharmos.
 

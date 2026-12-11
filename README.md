@@ -22,7 +22,7 @@ O projeto é open source e se inspira em iniciativas como a **Sawaka — Artisan
 
 ## 🧭 Em que ponto estamos
 
-O projeto está na **Fase 1 — Fundação e Validação** do [roadmap](./ROADMAP.md). O fórum ainda não existe: antes de escrever código, estamos ouvindo artesãs para entender o que mais importa.
+O projeto está na **Fase 1 — Fundação e Validação** do [roadmap](./ROADMAP.md). O fórum ainda não funciona: não há banco nem login. O que existe hoje é a direção visual e a forma como o fórum vai ser — a lista de perguntas e a página de uma pergunta, com perguntas de exemplo escritas à mão.
 
 O produto é uma **comunidade**: fórum com perfis, curtidas e rede de conexões, já com moderação, denúncia e bloqueio. A página inicial é a porta de entrada da Fase 1 — a lista de perguntas que mostra o fórum como ele vai ser, e a lista de espera que permite validar antes de construir.
 
@@ -33,10 +33,10 @@ O produto é uma **comunidade**: fórum com perfis, curtidas e rede de conexões
 | Modelo de dados do MVP (usuárias, tópicos, comentários, curtidas, seguimentos, bloqueios, denúncias) | [docs/adr/0002-modelo-dados.md](./docs/adr/0002-modelo-dados.md)                 |
 | Sistema de design do fórum (tokens, componentes e regras)                                            | [DESIGN.md](./DESIGN.md)                                                         |
 | Roteiro e modelos para as entrevistas com artesãs                                                    | [docs/pesquisa/](./docs/pesquisa/)                                               |
-| Fórum com lista de perguntas e lista de espera                                                       | `app/`                                                                           |
+| Fórum com direção visual, lista de perguntas, página de pergunta e lista de espera                   | `app/`                                                                           |
 | Guia de contribuição e código de conduta                                                             | [CONTRIBUTING.md](./CONTRIBUTING.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
 
-O que falta na Fase 1: realizar as entrevistas, configurar o Supabase, publicar a landing page e coletar os primeiros e-mails.
+O que falta na Fase 1: realizar as entrevistas, configurar o Supabase, publicar o site e coletar os primeiros e-mails.
 
 ## ✨ O que será construído
 
@@ -44,12 +44,12 @@ O que falta na Fase 1: realizar as entrevistas, configurar o Supabase, publicar 
 | ----------------------------------- | --------------------------------------------------------------------------------------------- | ---- |
 | **Privacidade e LGPD no cadastro**  | Política de privacidade, termos de uso, consentimento e exclusão de conta                     | 2    |
 | **Perfil de artesã**                | Foto, bio, especialidades (crochê, cerâmica, bordado etc.) e links para redes sociais ou loja | 2    |
-| **Fórum de discussão**              | Tópicos e comentários organizados por categorias temáticas                                    | 2    |
-| **Curtir**                          | Reação em tópicos e comentários                                                               | 2    |
+| **Fórum de discussão**              | Perguntas e respostas organizadas por categorias temáticas                                    | 2    |
+| **Curtir**                          | Reação em perguntas e respostas                                                               | 2    |
 | **Seguir**                          | Seguir outras artesãs e listar o conteúdo de quem se segue                                    | 2    |
 | **Bloqueio, moderação e denúncias** | Bloqueio entre artesãs, denúncia de conteúdo e de perfil e fila de moderação                  | 2    |
-| **Busca**                           | Pesquisa por palavras-chave em tópicos e comentários                                          | 2    |
-| **Feed de atividades**              | Página inicial com tópicos recentes, populares e de quem você segue                           | 3    |
+| **Busca**                           | Pesquisa por palavras-chave em perguntas e respostas                                          | 2    |
+| **Feed de atividades**              | Página inicial com perguntas recentes, populares e de quem você segue                         | 3    |
 | **Mensagens diretas**               | Conversas privadas, com bloqueio e denúncia                                                   | 3    |
 | **Notificações**                    | Avisos de respostas, menções e mensagens                                                      | 3    |
 | **Selos de participação**           | Distinções por colaboração (ex.: "Primeira Ajuda", "Artesã Ativa")                            | 3    |

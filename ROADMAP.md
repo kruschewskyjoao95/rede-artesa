@@ -45,7 +45,7 @@ A jornada está dividida em **4 fases**, partindo de uma fundação sólida até
 | **1.1 Pesquisa com artesãs**       | 15–20 entrevistas com artesãs de diferentes regiões e especialidades; roteiro e modelos em [`docs/pesquisa/`](./docs/pesquisa/) | Identificar as 3 principais dores e as funcionalidades mais valorizadas                              | 🔄 roteiro pronto; entrevistas pendentes                  |
 | **1.2 Definição da stack**         | [ADR 0001](./docs/adr/0001-stack.md)                                                                                            | Stack escolhida com base em velocidade de MVP e facilidade de manutenção                             | ✅ concluída                                              |
 | **1.3 Repositório e documentação** | Repositório público no GitHub com README, código de conduta e guia de contribuição                                              | Estrutura inicial pronta para receber colaborações                                                   | ✅ concluída                                              |
-| **1.4 Landing page de validação**  | Página com formulário de lista de espera e descrição da proposta                                                                | 100 e-mails em 2 semanas, com pelo menos 40% confirmando interesse em uma pergunta de acompanhamento | 🔄 página pronta; coleta depende de configurar o Supabase |
+| **1.4 Página de validação**        | Lista de perguntas mostrando como o fórum vai ser, com página de pergunta e lista de espera                                     | 100 e-mails em 2 semanas, com pelo menos 40% confirmando interesse em uma pergunta de acompanhamento | 🔄 página pronta; coleta depende de configurar o Supabase |
 
 **Depende de:** nada (fase inicial).
 
@@ -57,14 +57,14 @@ A jornada está dividida em **4 fases**, partindo de uma fundação sólida até
 
 **Objetivo:** Lançar a versão mínima viável com o **coração da plataforma**: o fórum de discussão, os perfis de artesãs e o começo do grafo social — curtir e seguir. O MVP é uma comunidade funcionando ponta a ponta, não um conjunto de páginas isoladas.
 
-| Marco                                 | Entregável                                                                                                                     | Critério de sucesso                                                                                                            |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| **2.0 Privacidade, LGPD e segurança** | Política de Privacidade, Termos de Uso, consentimento separado para e-mails não essenciais e exclusão de conta                 | Nenhuma conta é criada sem aceitar os termos; a exclusão de conta funciona de ponta a ponta em teste                           |
-| **2.1 Autenticação e perfis**         | Cadastro e login por e-mail e senha; perfil com foto, bio, especialidades (ex.: crochê, cerâmica) e links                      | Uma artesã consegue se cadastrar e editar seu perfil em menos de 2 minutos, em teste com 5 artesãs                             |
-| **2.2 Fórum de discussão**            | Criação de tópicos, comentários e categorias temáticas (ex.: "Dúvidas sobre Materiais", "Precificação", "Mostre seu Trabalho") | 10 tópicos criados por 5–8 usuárias na primeira semana (seed manual)                                                           |
-| **2.3 Curtir e seguir**               | Reação de curtida em tópicos e comentários; seguir artesãs e listar o conteúdo de quem se segue                                | Uma artesã consegue seguir outra e ver os tópicos e comentários dela listados para si, em teste com 5 artesãs                  |
-| **2.4 Moderação e bloqueio**          | Denúncia de conteúdo e de perfil, fila de moderação manual (admin) e bloqueio entre artesãs                                    | Toda denúncia é revisada em até 24 horas; o bloqueio corta o follow, impede comentários novos e oculta o conteúdo uma da outra |
-| **2.5 Busca básica**                  | Campo de busca por palavras-chave em tópicos e comentários                                                                     | A busca retorna resultados relevantes em menos de 1 segundo                                                                    |
+| Marco                                 | Entregável                                                                                                       | Critério de sucesso                                                                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **2.0 Privacidade, LGPD e segurança** | Política de Privacidade, Termos de Uso, consentimento separado para e-mails não essenciais e exclusão de conta   | Nenhuma conta é criada sem aceitar os termos; a exclusão de conta funciona de ponta a ponta em teste                         |
+| **2.1 Autenticação e perfis**         | Cadastro e login por e-mail e senha; perfil com foto, bio, especialidades (ex.: crochê, cerâmica) e links        | Uma artesã consegue se cadastrar e editar seu perfil em menos de 2 minutos, em teste com 5 artesãs                           |
+| **2.2 Fórum de discussão**            | Criação de perguntas, respostas e categorias temáticas (ex.: "Materiais", "Precificação", "Mostre seu trabalho") | 10 perguntas criadas por 5–8 usuárias na primeira semana (seed manual)                                                       |
+| **2.3 Curtir e seguir**               | Reação de curtida em perguntas e respostas; seguir artesãs e listar o conteúdo de quem se segue                  | Uma artesã consegue seguir outra e ver as perguntas e respostas dela listadas para si, em teste com 5 artesãs                |
+| **2.4 Moderação e bloqueio**          | Denúncia de conteúdo e de perfil, fila de moderação manual (admin) e bloqueio entre artesãs                      | Toda denúncia é revisada em até 24 horas; o bloqueio corta o follow, impede respostas novas e oculta o conteúdo uma da outra |
+| **2.5 Busca básica**                  | Campo de busca por palavras-chave em perguntas e respostas                                                       | A busca retorna resultados relevantes em menos de 1 segundo                                                                  |
 
 **Depende de:** Fase 1 (validação e stack definida).
 
@@ -74,7 +74,7 @@ A jornada está dividida em **4 fases**, partindo de uma fundação sólida até
 
 **Nota sobre escopo:** a Fase 2 cresceu em relação ao plano original (busca, curtir, seguir, bloqueio e denúncia juntos). O prazo foi esticado de 6 para 8 semanas e a Fase 3 começa depois. Se o prazo apertar, o corte é a busca (2.5) — fórum, curtir, seguir, moderação e bloqueio não se cortam.
 
-**Nota sobre "seed content":** para evitar o "deserto" de um fórum vazio, a equipe deve criar de 20 a 30 tópicos iniciais com perguntas reais e convidar 10–15 artesãs "embaixadoras" para participar ativamente nas duas primeiras semanas.
+**Nota sobre "seed content":** para evitar o "deserto" de um fórum vazio, a equipe deve criar de 20 a 30 perguntas iniciais com respostas reais e convidar 10–15 artesãs "embaixadoras" para participar ativamente nas duas primeiras semanas.
 
 ---
 
@@ -86,7 +86,7 @@ A jornada está dividida em **4 fases**, partindo de uma fundação sólida até
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | **3.1 Mensagens diretas seguras**    | Conversas privadas entre usuárias, com bloqueio, denúncia dentro da conversa e limite para quem ainda não é contato | Pelo menos 15% das usuárias ativas trocam mensagens por semana; toda conversa pode ser bloqueada e denunciada |
 | **3.2 Notificações**                 | Notificações no site e por e-mail para respostas, menções e mensagens diretas                                       | Taxa de abertura de e-mails acima de 25%                                                                      |
-| **3.3 Feed de atividades**           | Página inicial com tópicos recentes, populares e de quem a pessoa segue                                             | Aumento de 40% no tempo médio de sessão em relação ao MVP                                                     |
+| **3.3 Feed de atividades**           | Página inicial com perguntas recentes, populares e de quem a pessoa segue                                           | Aumento de 40% no tempo médio de sessão em relação ao MVP                                                     |
 | **3.4 Sistema de reputação simples** | Selos por participação (ex.: "Primeira Ajuda", "Artesã Ativa")                                                      | Pelo menos 70% das respondentes de uma pesquisa de satisfação avaliam os selos como positivos                 |
 
 **Depende de:** Fase 2 (MVP estável e com usuárias reais engajadas).
@@ -112,14 +112,14 @@ A jornada está dividida em **4 fases**, partindo de uma fundação sólida até
 
 ## ⚠️ Riscos e o que fazer se atrasar
 
-| Risco                                                   | Sinal de alerta                         | O que fazer                                                 |
-| ------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------- |
-| Poucas pessoas contribuidoras                           | Menos de 2 pessoas ativas por 2 semanas | Reduzir o escopo da fase; priorizar fórum e moderação       |
-| Fórum vazio                                             | Menos de 10 tópicos na primeira semana  | Reforçar o seed e as embaixadoras antes de abrir o cadastro |
-| Sobrecarga de moderação                                 | Denúncias sem resposta em 24 horas      | Limitar o cadastro a convites; pausar novas funcionalidades |
-| Custo de hospedagem                                     | Plano gratuito deixando de atender      | Só migrar para planos pagos com receita ou doações          |
-| Pesquisa insuficiente                                   | Menos de 10 entrevistas até a semana 4  | Prorrogar a Fase 1; não iniciar a Fase 2 sem as 3 dores     |
-| MVP largo demais (Fase 2 com curtir, seguir e bloqueio) | Marco 2.x atrasa mais de 2 semanas      | Cortar a busca (2.5)                                        |
+| Risco                                                   | Sinal de alerta                          | O que fazer                                                 |
+| ------------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------- |
+| Poucas pessoas contribuidoras                           | Menos de 2 pessoas ativas por 2 semanas  | Reduzir o escopo da fase; priorizar fórum e moderação       |
+| Fórum vazio                                             | Menos de 10 perguntas na primeira semana | Reforçar o seed e as embaixadoras antes de abrir o cadastro |
+| Sobrecarga de moderação                                 | Denúncias sem resposta em 24 horas       | Limitar o cadastro a convites; pausar novas funcionalidades |
+| Custo de hospedagem                                     | Plano gratuito deixando de atender       | Só migrar para planos pagos com receita ou doações          |
+| Pesquisa insuficiente                                   | Menos de 10 entrevistas até a semana 4   | Prorrogar a Fase 1; não iniciar a Fase 2 sem as 3 dores     |
+| MVP largo demais (Fase 2 com curtir, seguir e bloqueio) | Marco 2.x atrasa mais de 2 semanas       | Cortar a busca (2.5)                                        |
 
 ## 📊 Resumo visual das fases
 
