@@ -118,6 +118,12 @@ pelos controles.
 O contrato completo, com a referência do sorteio (`seed: 42c60f9a7fc2781f`),
 está em `.impeccable/surfaces/app.md`.
 
+**O que ainda não existe.** O fórum não tem banco nem login. As
+perguntas em `lib/perguntas.ts` são exemplos escritos à mão, marcados como
+fictícios na tela. Os botões de Curtir, Seguir e Denunciar ainda não gravam
+nada — eles dizem isso ao serem clicados. O modelo de dados do MVP está em
+`docs/adr/0002-modelo-dados.md`.
+
 ## Colors
 
 | Token             | Valor     | Papel                                           | Contraste medido           |
@@ -151,14 +157,14 @@ cobre toda a ortografia de pt-BR — `latin-ext` é desnecessário e foi
 descartado. Nenhum arquivo itálico é carregado. Ambas têm `tnum`, então
 datas, contagens e números de curtida alinham em coluna.
 
-A hierarquia vai de 1,05rem (rótulo em caixa alta) a 2,5rem (título da
+A hierarquia vai de 0,8rem (rótulo em caixa alta) a 2,5rem (título da
 página), com o peso 600 como degrau principal e o Bitter sempre um degrau
 acima do Public Sans. O corpo tem 1,0625rem e linha 1,6.
 
 ## Layout
 
-Contentor de 62rem com margem automática; leitura de 62 caracteres por linha;
-coluna lateral de 17rem. A página da pergunta é uma grade de três áreas:
+Contentor de 62rem com margem automática; corpo de texto com no máximo 68
+caracteres por linha e 62 na pergunta; coluna lateral de 17rem. A página da pergunta é uma grade de três áreas:
 folha e lateral lado a lado no desktop, com as respostas abaixo da folha; no
 celular a coluna desce para depois das respostas. A lista de perguntas é uma
 tabela de três colunas — data, título, contagem — que vira uma coluna só
@@ -258,10 +264,3 @@ recebem a paleta: `::selection` é umbra com texto papel, e o cursor do campo
    transmitida só por cor.
 9. **Sem gamificação.** Sem pontos, sem selos de pontuação, sem sequências.
 10. **A direção do verde morreu.** O verde anterior não volta.
-
-## What does not exist yet
-
-O fórum não tem banco nem login. As perguntas em `lib/perguntas.ts` são
-exemplos escritos à mão, marcados como fictícios na tela. Os botões de Curtir,
-Seguir e Denunciar ainda não gravam nada — eles dizem isso ao serem clicados. O
-modelo de dados do MVP está em `docs/adr/0002-modelo-dados.md`.
