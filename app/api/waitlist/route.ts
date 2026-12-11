@@ -47,6 +47,22 @@ function ehChavePublica(chave: string): boolean {
   }
 }
 
+/**
+ * Endereço de quem fez o pedido, para contar os envios por pessoa.
+ *
+ * O primeiro valor de x-forwarded-for é o que a plataforma de hospedagem
+ * (Vercel) acrescenta; um cliente pode mandar o header ele mesmo, então
+ * ele sozinho não serve. Em produção o endereço real vem do
+ * x-vercel-forwarded-for, que a Vercel sobrescreve.
+ */
+function ipDoPedido(request: Request): string {
+  const doProxy =
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return doProxy || "desconhecido";
+}
+
 function respostaDeFalha(semConexao: boolean) {
   const dica =
     semConexao && process.env.NODE_ENV === "development"
@@ -64,8 +80,10 @@ const SUCESSO =
   "Pronto! Se este e-mail ainda não estava na lista, você receberá um aviso quando o fórum abrir.";
 
 export async function POST(request: Request) {
-  const tamanho = Number(request.headers.get("content-length") ?? 0);
-  if (tamanho > MAX_BODY_BYTES) {
+  // O cabeçalho content-length é só uma dica: o cliente pode omitir ou
+  // mentir. O corpo é lido com limite para que o tamanho real seja medido.
+  const declarado = Number(request.headers.get("content-length") ?? 0);
+  if (declarado > MAX_BODY_BYTES) {
     return NextResponse.json(
       { erro: "Requisição grande demais." },
       { status: 413 },
@@ -74,7 +92,14 @@ export async function POST(request: Request) {
 
   let corpo: unknown;
   try {
-    corpo = await request.json();
+    const texto = await request.text();
+    if (Buffer.byteLength(texto, "utf8") > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { erro: "Requisição grande demais." },
+        { status: 413 },
+      );
+    }
+    corpo = JSON.parse(texto);
   } catch {
     return NextResponse.json(
       { erro: "Não foi possível ler o formulário." },
@@ -96,9 +121,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ erro: validacao.error }, { status: 400 });
   }
 
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "desconhecido";
+  const ip = ipDoPedido(request);
   if (excedeuLimite(ip)) {
     return NextResponse.json(
       { erro: "Muitos envios seguidos. Aguarde um minuto e tente de novo." },
