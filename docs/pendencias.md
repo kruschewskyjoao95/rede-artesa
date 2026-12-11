@@ -5,7 +5,7 @@ Itens que dependem de quem mantém o projeto e precisam ser resolvidos antes de 
 | Item | Onde aparece | Situação |
 |------|--------------|----------|
 | Nome definitivo do projeto (hoje: "Rede Artesã", nome de trabalho) | README, ROADMAP, `lib/site.ts`, `package.json` | Pendente. Verificar se o nome já é usado por outra iniciativa. |
-| E-mail de contato do projeto | `lib/site.ts` (`SITE.contactEmail`), `CODE_OF_CONDUCT.md` | Pendente. Sem ele, a página de privacidade mostra um aviso de rascunho. |
+| E-mail de contato do projeto | `lib/site.ts` (`SITE.contactEmail`), `CODE_OF_CONDUCT.md` | Resolvida em 11/12/2026 com o e-mail público do perfil no GitHub. Trocar por um e-mail próprio do projeto quando existir. |
 | URL do repositório no GitHub | `lib/site.ts` (`SITE.repoUrl`) | Resolvida em 11/12/2026: https://github.com/kruschewskyjoao95/rede-artesa |
 | Titular da licença | `LICENSE` | Pendente. Hoje está em nome das pessoas contribuintes; confirmar se deve ser uma pessoa física, jurídica ou o nome do projeto. |
 | Prazo de retenção dos e-mails da lista de espera (proposta: 6 meses após o lançamento) | `app/privacidade/page.tsx` | Proposta, aguardando confirmação. |

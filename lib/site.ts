@@ -10,10 +10,11 @@ export const SITE = {
   description:
     "Comunidade online para artesãs brasileiras: um fórum calmo e moderado para tirar dúvidas, mostrar o trabalho e encontrar apoio.",
   /**
-   * PENDENTE: e-mail de contato do projeto, exigido pelo aviso de privacidade e pelo código de conduta.
-   * Enquanto estiver vazio, a página de privacidade mostra um aviso de rascunho.
+   * E-mail de contato do projeto, usado no aviso de privacidade e no código de conduta.
+   * Hoje é o e-mail público do perfil no GitHub de quem mantém; troque por um e-mail
+   * próprio do projeto quando existir (veja docs/pendencias.md).
    */
-  contactEmail: "",
+  contactEmail: "joaokruschewsky@gmail.com",
   /** PENDENTE: URL do repositório no GitHub. Vazio = o rodapé não mostra o link. */
   repoUrl: "https://github.com/kruschewskyjoao95/rede-artesa",
 } as const;

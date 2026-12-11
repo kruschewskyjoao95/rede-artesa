@@ -1,8 +1,6 @@
 # Código de Conduta
 
 > Adaptado do [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), versão 2.1, disponível sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
->
-> ⚠️ **PENDENTE:** substitua `contato@exemplo.org` pelo e-mail real do projeto antes de publicar (veja [docs/pendencias.md](./docs/pendencias.md)).
 
 ## Nosso compromisso
 
@@ -41,7 +39,7 @@ Este Código de Conduta se aplica em todos os espaços do projeto: repositório,
 
 ## Aplicação
 
-Casos de comportamento abusivo, de assédio ou de outra forma inaceitável podem ser denunciados às pessoas mantenedoras pelo e-mail `contato@exemplo.org`. Todas as denúncias serão revisadas e investigadas prontamente e com justiça.
+Casos de comportamento abusivo, de assédio ou de outra forma inaceitável podem ser denunciados às pessoas mantenedoras pelo e-mail joaokruschewsky@gmail.com. Este é o canal atual; um e-mail próprio do projeto pode substituí-lo (veja [docs/pendencias.md](./docs/pendencias.md)). Todas as denúncias serão revisadas e investigadas prontamente e com justiça.
 
 Todas as pessoas mantenedoras são obrigadas a respeitar a privacidade e a segurança de quem denuncia qualquer incidente.
 

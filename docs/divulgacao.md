@@ -8,7 +8,7 @@ A landing page precisa de hospedagem com servidor, porque a lista de espera grav
 
 1. Criar um projeto no Supabase e executar `supabase/migrations/20261211000000_waitlist.sql` no SQL Editor.
 2. Importar o repositório do GitHub na Vercel e cadastrar as variáveis `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-3. Preencher `SITE.contactEmail` em `lib/site.ts` e publicar de novo.
+3. Conferir o e-mail de contato em `lib/site.ts` (`SITE.contactEmail`) e publicar de novo.
 
 ## Mensagem curta (WhatsApp, grupos, Instagram)
 
