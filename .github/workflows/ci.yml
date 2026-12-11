@@ -1,12 +1,15 @@
 name: Verificação
 
-# Roda a cada push e pull request: é a rede de segurança do projeto.
+# Roda em cada pull request: é a rede de segurança do projeto.
 # `npm run lint` e `npm run typecheck` pegam erro de estilo e de tipo antes
 # do build; o build confirma que as rotas continuam compilando.
+#
+# A verificação não roda a cada push na main. A main é a branch de produção,
+# e o que entra nela já passou por esta verificação no pull request; rodar de
+# novo só gastaria runner sem acrescentar nada. Quem protege a main exige
+# que o pull request esteja verde para poder entrar.
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
