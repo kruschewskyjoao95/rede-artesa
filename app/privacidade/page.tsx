@@ -6,6 +6,14 @@ export const metadata: Metadata = {
   description: `Como a lista de espera da ${SITE.name} usa o seu e-mail.`,
 };
 
+/**
+ * Região onde o banco do Supabase fica hospedado. A LGPD pede que a pessoa
+ * saiba onde os dados estão, então o aviso só pode ser publicado com essa
+ * informação preenchida. Enquanto ela faltar, a página mostra um aviso de
+ * rascunho, como já acontece com o e-mail de contato.
+ */
+const REGIAO_DE_HOSPEDAGEM = process.env.NEXT_PUBLIC_SUPABASE_REGION?.trim();
+
 export default function PrivacidadePage() {
   return (
     <article className="container prose">
@@ -79,9 +87,18 @@ export default function PrivacidadePage() {
       <p>
         Os dados ficam num banco de dados PostgreSQL gerenciado pelo Supabase, e
         a página é servida pela Vercel. Esses fornecedores processam os dados
-        apenas para prestar o serviço. A região de hospedagem será informada
-        aqui quando as contas forem criadas.
+        apenas para prestar o serviço.
       </p>
+      {REGIAO_DE_HOSPEDAGEM ? (
+        <p>Os dados ficam hospedados na região {REGIAO_DE_HOSPEDAGEM}.</p>
+      ) : (
+        <p className="aviso-rascunho" role="alert">
+          <strong>Rascunho:</strong> a região de hospedagem ainda não foi
+          definida. Não publique esta página antes de preencher{" "}
+          <code>NEXT_PUBLIC_SUPABASE_REGION</code> (ver{" "}
+          <code>.env.example</code>).
+        </p>
+      )}
 
       <h2>Seus direitos</h2>
       <p>Você pode pedir, a qualquer momento:</p>
