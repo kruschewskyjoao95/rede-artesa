@@ -47,3 +47,9 @@ next-env.d.ts
 /.supabase/
 /supabase/.temp/
 /supabase/.branches/
+
+# impeccable: configuracao local da maquina
+/.impeccable/config.local.json
+# impeccable: material de trabalho (cartas da rodada de direcao e capturas de revisao)
+/.impeccable/mocks/
+/.impeccable/review/

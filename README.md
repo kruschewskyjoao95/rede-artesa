@@ -24,15 +24,16 @@ O projeto é open source e se inspira em iniciativas como a **Sawaka — Artisan
 
 O projeto está na **Fase 1 — Fundação e Validação** do [roadmap](./ROADMAP.md). O fórum ainda não existe: antes de escrever código, estamos ouvindo artesãs para entender o que mais importa.
 
-O produto é uma **comunidade**: fórum com perfis, curtidas e rede de conexões, já com moderação, denúncia e bloqueio. A landing page é só a porta de entrada da Fase 1 — a lista de espera que permite validar antes de construir.
+O produto é uma **comunidade**: fórum com perfis, curtidas e rede de conexões, já com moderação, denúncia e bloqueio. A página inicial é a porta de entrada da Fase 1 — a lista de perguntas que mostra o fórum como ele vai ser, e a lista de espera que permite validar antes de construir.
 
 | O que já existe                                                                                      | Onde                                                                             |
 | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | Roadmap com fases, marcos e critérios de sucesso                                                     | [ROADMAP.md](./ROADMAP.md)                                                       |
 | Decisão de stack (Next.js + Supabase)                                                                | [docs/adr/0001-stack.md](./docs/adr/0001-stack.md)                               |
 | Modelo de dados do MVP (usuárias, tópicos, comentários, curtidas, seguimentos, bloqueios, denúncias) | [docs/adr/0002-modelo-dados.md](./docs/adr/0002-modelo-dados.md)                 |
+| Sistema de design do fórum (tokens, componentes e regras)                                            | [DESIGN.md](./DESIGN.md)                                                         |
 | Roteiro e modelos para as entrevistas com artesãs                                                    | [docs/pesquisa/](./docs/pesquisa/)                                               |
-| Landing page com lista de espera                                                                     | `app/`                                                                           |
+| Fórum com lista de perguntas e lista de espera                                                       | `app/`                                                                           |
 | Guia de contribuição e código de conduta                                                             | [CONTRIBUTING.md](./CONTRIBUTING.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
 
 O que falta na Fase 1: realizar as entrevistas, configurar o Supabase, publicar a landing page e coletar os primeiros e-mails.
@@ -114,7 +115,7 @@ Preencha `.env.local` com a URL e a chave **anon public** do seu projeto no Supa
 npm run dev
 ```
 
-Acesse <http://localhost:3000> no navegador. A página de privacidade fica em <http://localhost:3000/privacidade>.
+Acesse <http://localhost:3000> no navegador. A página de privacidade fica em <http://localhost:3000/privacidade> e as categorias da lista, em <http://localhost:3000/materiais>.
 
 ### Banco de dados (opcional na Fase 1)
 
@@ -133,12 +134,19 @@ Sem Docker, crie um projeto no Supabase, abra o SQL Editor e execute o conteúdo
 rede-artesa/
 ├── app/                          # Rotas e páginas (Next.js App Router)
 │   ├── api/waitlist/route.ts     # API da lista de espera
+│   ├── [categoria]/page.tsx      # Lista de perguntas por categoria
+│   ├── perguntas/[slug]/page.tsx # Página de uma pergunta
 │   ├── privacidade/page.tsx      # Aviso de privacidade da lista
-│   ├── globals.css               # Estilos
+│   ├── fontes/                   # Fontes servidas pelo próprio projeto
+│   ├── globals.css               # Sistema visual
 │   ├── icon.svg                  # Ícone do site
 │   ├── layout.tsx                # Cabeçalho, rodapé e metadados
-│   └── page.tsx                  # Landing page
+│   └── page.tsx                  # Lista de perguntas e lista de espera
 ├── components/
+│   ├── AcoesPergunta.tsx         # Curtir, seguir e denunciar (avisos honestos)
+│   ├── CampoResposta.tsx         # Campo de resposta da pergunta
+│   ├── CategoriasNav.tsx         # Categorias da banda, com a ativa marcada
+│   ├── ListaPerguntas.tsx        # A lista em livro-caixa
 │   └── WaitlistForm.tsx          # Formulário da lista de espera
 ├── docs/
 │   ├── adr/0001-stack.md         # Decisão da stack
@@ -146,6 +154,7 @@ rede-artesa/
 │   ├── pesquisa/                 # Roteiro e modelos das entrevistas
 │   └── pendencias.md             # Decisões em aberto
 ├── lib/
+│   ├── perguntas.ts              # Perguntas de exemplo do fórum
 │   ├── site.ts                   # Nome, contato e links do projeto
 │   └── waitlist.ts               # Validação do formulário
 ├── supabase/
@@ -155,6 +164,8 @@ rede-artesa/
 ├── .github/                      # Modelos de issue e pull request
 ├── .env.example                  # Exemplo de variáveis de ambiente
 ├── AGENTS.md                     # Guia para ferramentas de IA
+├── DESIGN.md                     # Sistema de design: tokens, componentes e regras
+├── PRODUCT.md                    # Verdade do produto: público, promessa e restrições
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE

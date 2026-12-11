@@ -1,7 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import localFont from "next/font/local";
+import CategoriasNav from "@/components/CategoriasNav";
 import { SITE } from "@/lib/site";
 import "./globals.css";
+
+/**
+ * Fontes servidas pelo próprio projeto: nenhuma requisição sai para o Google
+ * e nenhum arquivo traz um conjunto de caracteres que o português não usa.
+ * "latin" cobre toda a ortografia de pt-BR (U+0000-00FF).
+ */
+const bitter = localFont({
+  src: "./fontes/bitter-latin-var.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--fonte-bitter",
+  fallback: ["Georgia", "serif"],
+});
+
+const publicSans = localFont({
+  src: "./fontes/public-sans-latin-var.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--fonte-public-sans",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: {
@@ -12,40 +37,36 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1f5f4a",
+  themeColor: "#33291f",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${bitter.variable} ${publicSans.variable}`}>
       <body>
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
 
-        <header className="site-header">
-          <div className="container header-inner">
-            <Link className="brand" href="/">
+        <header className="banda">
+          <div className="container banda__interior">
+            <Link className="marca" href="/">
               {SITE.name}
             </Link>
-            <nav aria-label="Principal">
-              <ul className="nav-list">
-                <li>
-                  <Link href="/#sobre">Sobre</Link>
-                </li>
-                <li>
-                  <Link href="/#lista">Lista de espera</Link>
-                </li>
-              </ul>
-            </nav>
+            <CategoriasNav />
+            <div className="banda__acoes">
+              <Link className="botao botao--papel" href="/#criar">
+                Criar pergunta
+              </Link>
+            </div>
           </div>
         </header>
 
         <main id="conteudo">{children}</main>
 
-        <footer className="site-footer">
+        <footer className="rodape">
           <div className="container">
             <p>
               A {SITE.name} é um projeto comunitário em construção. O fórum

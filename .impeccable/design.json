@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T11:52:06.671Z",
+  "title": "Design System: Rede Artesã",
+  "extensions": {
+    "colorMeta": {
+      "chao": {
+        "role": "neutral",
+        "displayName": "Chão de Envelope",
+        "canonical": "#d8c8a8",
+        "tonalRamp": [
+          "#302a1c",
+          "#645435",
+          "#9c8149",
+          "#bca576",
+          "#d2c6ac",
+          "#e9e7e2"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#fbf8f0",
+        "tonalRamp": [
+          "#352d17",
+          "#715d28",
+          "#b29033",
+          "#cfb163",
+          "#dccca3",
+          "#ebe8e0"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#241f18",
+        "tonalRamp": [
+          "#2b2721",
+          "#594f40",
+          "#89765d",
+          "#ac9c86",
+          "#c9c1b5",
+          "#e7e6e4"
+        ]
+      },
+      "grafite": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "#5d4f39",
+        "tonalRamp": [
+          "#2d2820",
+          "#5c503d",
+          "#8d7958",
+          "#af9e83",
+          "#cbc2b3",
+          "#e8e6e3"
+        ]
+      },
+      "umbra": {
+        "role": "primary",
+        "displayName": "Umbra",
+        "canonical": "#33291f",
+        "tonalRamp": [
+          "#2d2620",
+          "#5c4c3d",
+          "#8d7358",
+          "#b09982",
+          "#cbbfb3",
+          "#e8e6e3"
+        ]
+      },
+      "carimbo": {
+        "role": "secondary",
+        "displayName": "Carimbo",
+        "canonical": "#a2371f",
+        "tonalRamp": [
+          "#381b14",
+          "#773222",
+          "#bd4428",
+          "#d8715a",
+          "#e1aa9e",
+          "#ece2df"
+        ]
+      },
+      "fio": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "#cdbf9c",
+        "tonalRamp": [
+          "#2f2a1e",
+          "#615538",
+          "#97824f",
+          "#b8a67a",
+          "#cfc6af",
+          "#e8e7e3"
+        ]
+      },
+      "fio-forte": {
+        "role": "neutral",
+        "displayName": "Fio Forte",
+        "canonical": "#95855c",
+        "tonalRamp": [
+          "#2c2920",
+          "#5b533e",
+          "#8d7e59",
+          "#afa383",
+          "#cbc4b4",
+          "#e8e6e3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Bitter",
+        "purpose": "Títulos e títulos de lista: a voz de registro escrito."
+      },
+      "headline": {
+        "displayName": "Bitter",
+        "purpose": "Seções e rótulos maiores."
+      },
+      "title": {
+        "displayName": "Bitter",
+        "purpose": "Títulos de linha da lista e da folha."
+      },
+      "body": {
+        "displayName": "Public Sans",
+        "purpose": "Corpo de texto e interface."
+      },
+      "label": {
+        "displayName": "Public Sans",
+        "purpose": "Rótulos em caixa alta."
+      },
+      "micro": {
+        "displayName": "Public Sans",
+        "purpose": "Metadados: data, contagem, hora."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "transicao",
+        "value": "120ms ease",
+        "purpose": "Troca de cor no hover de botões e campos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "celular",
+        "value": "40rem"
+      },
+      {
+        "name": "tablet",
+        "value": "60rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "botao-principal",
+      "description": "A ação principal da tela, em um fundo que não seja papel.",
+      "html": "<button class=\"ds-btn-principal\">Criar pergunta</button>",
+      "css": ".ds-btn-principal { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0.5rem 1rem; border:2px solid var(--cor-umbra); border-radius:2px; background:var(--cor-umbra); color:var(--cor-papel); font:inherit; font-weight:600; cursor:pointer; transition:background-color 120ms ease, color 120ms ease; } .ds-btn-principal:hover { background:var(--cor-tinta); border-color:var(--cor-tinta); } .ds-btn-principal:focus-visible { outline:3px solid var(--cor-tinta); outline-offset:2px; }"
+    },
+    {
+      "name": "Botão de papel",
+      "kind": "button",
+      "refersTo": "botao-papel",
+      "description": "A ação principal quando o fundo é escuro, como a banda do shell.",
+      "html": "<button class=\"ds-btn-papel\">Criar pergunta</button>",
+      "css": ".ds-btn-papel { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0.5rem 1rem; border:2px solid var(--cor-umbra); border-radius:2px; background:var(--cor-papel); color:var(--cor-umbra); font:inherit; font-weight:600; cursor:pointer; transition:background-color 120ms ease, color 120ms ease; } .ds-btn-papel:hover { background:var(--cor-chao); color:var(--cor-tinta); border-color:var(--cor-chao); } .ds-btn-papel:focus-visible { outline:3px solid var(--cor-papel); outline-offset:2px; }"
+    },
+    {
+      "name": "Botão de contorno",
+      "kind": "button",
+      "refersTo": "botao-contorno",
+      "description": "Ação secundária dentro da folha.",
+      "html": "<button class=\"ds-btn-contorno\">Curtir</button>",
+      "css": ".ds-btn-contorno { display:inline-flex; align-items:center; min-height:44px; padding:0.5rem 0.75rem; border:1px solid var(--cor-fio-forte); border-radius:2px; background:transparent; color:var(--cor-tinta); font:inherit; font-size:0.9rem; cursor:pointer; transition:background-color 120ms ease; } .ds-btn-contorno:hover { background:var(--cor-chao); } .ds-btn-contorno:focus-visible { outline:3px solid var(--cor-tinta); outline-offset:2px; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo de texto do fórum, com a borda forte de fio.",
+      "html": "<input class=\"ds-campo\" type=\"text\" placeholder=\"Sem pressa\">",
+      "css": ".ds-campo { width:100%; min-height:44px; padding:0.75rem; border:1.5px solid var(--cor-fio-forte); border-radius:2px; background:var(--cor-papel); color:var(--cor-tinta); font:inherit; caret-color:var(--cor-tinta); } .ds-campo::placeholder { color:var(--cor-grafite); opacity:1; } .ds-campo:focus-visible { outline:3px solid var(--cor-tinta); outline-offset:1px; border-color:var(--cor-tinta); }"
+    },
+    {
+      "name": "Carimbo",
+      "kind": "chip",
+      "refersTo": "carimbo",
+      "description": "O estado respondida, o único uso do terracota.",
+      "html": "<span class=\"ds-carimbo\">Respondida</span>",
+      "css": ".ds-carimbo { display:inline-block; padding:0.1rem 0.4rem; border:1.5px solid var(--cor-carimbo); border-radius:2px; background:var(--cor-papel); color:var(--cor-carimbo); font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; transform:rotate(-1.5deg); }"
+    },
+    {
+      "name": "Linha do livro-caixa",
+      "kind": "custom",
+      "refersTo": "linha-livro",
+      "description": "Uma pergunta na lista: linha com fio, sem cartão.",
+      "html": "<div class=\"ds-livro-linha\"><span class=\"ds-livro-data\">11 de dez</span><a class=\"ds-livro-titulo\" href=\"#\">Como vocês precificam o tempo de trabalho de uma peça?</a><span class=\"ds-livro-contagem\">2 respostas</span></div>",
+      "css": ".ds-livro-linha { display:grid; grid-template-columns:5.5rem minmax(0,1fr) max-content; gap:0.5rem 1rem; padding:1rem 1.5rem; border-bottom:1px solid var(--cor-fio); background:var(--cor-papel); } .ds-livro-data { font-size:0.85rem; color:var(--cor-grafite); font-variant-numeric:tabular-nums; } .ds-livro-titulo { font-family:var(--fonte-bitter), Georgia, serif; font-size:1.1rem; font-weight:600; line-height:1.3; color:var(--cor-tinta); text-decoration:none; } .ds-livro-titulo:hover { text-decoration:underline; text-underline-offset:0.2em; } .ds-livro-contagem { font-size:0.85rem; color:var(--cor-grafite); font-variant-numeric:tabular-nums; white-space:nowrap; }"
+    },
+    {
+      "name": "Faixa do shell",
+      "kind": "nav",
+      "refersTo": "banda",
+      "description": "Cabeçalho em umbra, com as categorias no meio e a ação à direita.",
+      "html": "<header class=\"ds-banda\"><a class=\"ds-marca\" href=\"#\">Rede Artesã</a><nav class=\"ds-categorias\"><a href=\"#\">Todos</a><a href=\"#\">Materiais</a><a href=\"#\">Precificação</a></nav><a class=\"ds-btn-papel\" href=\"#\">Criar pergunta</a></header>",
+      "css": ".ds-banda { display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem 1.5rem; padding:0.75rem 1rem; background:var(--cor-umbra); color:var(--cor-papel); } .ds-marca { font-family:var(--fonte-bitter), Georgia, serif; font-size:1.15rem; font-weight:700; color:var(--cor-papel); text-decoration:none; } .ds-categorias { display:flex; gap:0.5rem 1rem; } .ds-categorias a { display:inline-flex; align-items:center; min-height:44px; color:var(--cor-papel); text-decoration:none; border-bottom:2px solid transparent; } .ds-categorias a:hover { border-bottom-color:var(--cor-papel); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A caixa de perguntas do balcão",
+    "overview": "O fórum é a caixa de perguntas do balcão: a artesã deixa uma pergunta e volta para buscar a resposta. O mundo vem do balcão de uma loja de artesanato — papel de envelope, tinta de caneta, um carimbo, uma etiqueta — e entra pela tipografia, pela paleta, pela densidade e por um movimento só. Nunca pelo layout, pela navegação ou pelos controles: esses são o padrão da web, e o mundo apenas os veste. O que se lê na tela é uma linha de livro-caixa, não um cartão de feed.",
+    "keyCharacteristics": [
+      "Papel sobre envelope: chão kraft e folha mais clara, sem sombra.",
+      "O carimbo é estado, nunca enfeite: terracota só em respondida e moderação.",
+      "Livro-caixa: fio de 1px, data tabular à esquerda, contagem à direita.",
+      "Duas famílias: Bitter para registro escrito, Public Sans para interface.",
+      "Tudo que ainda não existe diz que ainda não existe."
+    ],
+    "rules": [
+      {
+        "name": "Regra do terracota",
+        "body": "O terracota marca um estado — a pergunta que já tem resposta — e as decisões de moderação. Nada mais na tela é terracota.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra das quatro portas",
+        "body": "O mundo entra por tipografia, paleta, densidade e o carimbo. Layout, navegação e controles são os padrão da web.",
+        "section": "overview"
+      },
+      {
+        "name": "Regra do par medido",
+        "body": "Toda cor tem par de contraste medido: texto nunca abaixo de 4,5:1, interface nunca abaixo de 3:1.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do número alinhado",
+        "body": "Data, contagem e dinheiro em algarismos tabulares.",
+        "section": "typography"
+      },
+      {
+        "name": "Regra do fio, não da sombra",
+        "body": "Papel se apoia no chão por fio de 1px. Sem sombra em linha de lista, sem cardápio de vidro.",
+        "section": "elevation"
+      },
+      {
+        "name": "Regra do que não existe",
+        "body": "O que ainda não existe diz que não existe: botões, prazos e moderação também dizem.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Use fio de 1px para separar o que é linha.",
+      "Use Bitter para o que se lê como registro escrito.",
+      "Use algarismos tabulares em data, contagem e dinheiro.",
+      "Marque o dado de demonstração como fictício, na tela.",
+      "Dê a todo alvo de toque 44px de altura."
+    ],
+    "donts": [
+      "Não use cartão onde cabe uma linha.",
+      "Não ponha terracota em nada além de respondida e moderação.",
+      "Não use sombra dura nem vidro.",
+      "Não invente gamificação: sem pontos, sem selos, sem sequências.",
+      "Não traga o verde anterior de volta."
+    ]
+  }
+}

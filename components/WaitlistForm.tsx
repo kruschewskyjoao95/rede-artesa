@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { SITE } from "@/lib/site";
 import { UFS } from "@/lib/waitlist";
@@ -31,6 +32,7 @@ export default function WaitlistForm() {
           site: dados.get("site"),
         }),
       });
+
       const corpo = await resposta.json().catch(() => ({}));
 
       if (resposta.ok) {
@@ -56,9 +58,9 @@ export default function WaitlistForm() {
   }
 
   return (
-    <div className="form">
+    <div className="caixa">
       <form onSubmit={enviar} hidden={status === "sucesso"}>
-        <div className="field">
+        <div className="campo">
           <label htmlFor="nome">Seu nome (opcional)</label>
           <input
             id="nome"
@@ -69,7 +71,7 @@ export default function WaitlistForm() {
           />
         </div>
 
-        <div className="field">
+        <div className="campo">
           <label htmlFor="email">Seu e-mail</label>
           <input
             id="email"
@@ -81,12 +83,12 @@ export default function WaitlistForm() {
             maxLength={254}
             aria-describedby="email-dica"
           />
-          <span className="hint" id="email-dica">
+          <span className="dica" id="email-dica">
             É por ele que vamos avisar quando o fórum abrir.
           </span>
         </div>
 
-        <div className="field">
+        <div className="campo">
           <label htmlFor="uf">Em que estado você mora? (opcional)</label>
           <select id="uf" name="uf" defaultValue="">
             <option value="">Prefiro não dizer</option>
@@ -98,7 +100,7 @@ export default function WaitlistForm() {
           </select>
         </div>
 
-        <div className="field checkbox-row">
+        <div className="campo caixa-linha">
           <input
             id="consentimento"
             name="consentimento"
@@ -111,9 +113,9 @@ export default function WaitlistForm() {
             {SITE.name}.
           </label>
         </div>
-        <p className="hint" id="consentimento-dica">
+        <p className="dica" id="consentimento-dica">
           Usamos seu e-mail só para isso. Veja como cuidamos dos seus dados no{" "}
-          <a href="/privacidade">aviso de privacidade</a>.
+          <Link href="/privacidade">aviso de privacidade</Link>.
         </p>
 
         {/* Campo isca: fica fora da tela e só é preenchido por robôs. */}
@@ -129,7 +131,7 @@ export default function WaitlistForm() {
         </div>
 
         <button
-          className="button"
+          className="botao"
           type="submit"
           disabled={status === "enviando"}
         >
