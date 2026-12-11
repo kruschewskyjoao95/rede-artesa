@@ -10,6 +10,7 @@ type Status = "inicial" | "enviando" | "sucesso" | "erro";
 export default function WaitlistForm() {
   const [status, setStatus] = useState<Status>("inicial");
   const [mensagem, setMensagem] = useState("");
+  const [simulado, setSimulado] = useState(false);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
 
   async function enviar(evento: React.FormEvent<HTMLFormElement>) {
@@ -38,9 +39,12 @@ export default function WaitlistForm() {
       if (resposta.ok) {
         formulario.reset();
         setStatus("sucesso");
+        setSimulado(corpo.simulado === true);
         setMensagem(
-          corpo.mensagem ??
-            "Você está na lista de espera. Obrigada por se cadastrar!",
+          corpo.simulado === true
+            ? "Este é um ambiente de teste: seu e-mail não foi gravado."
+            : (corpo.mensagem ??
+                "Você está na lista de espera. Obrigada por se cadastrar!"),
         );
       } else {
         setStatus("erro");
@@ -142,7 +146,7 @@ export default function WaitlistForm() {
       <p
         ref={feedbackRef}
         tabIndex={-1}
-        className="feedback"
+        className={simulado ? "feedback aviso" : "feedback"}
         data-status={status}
         role={status === "erro" ? "alert" : "status"}
       >
