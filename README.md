@@ -179,7 +179,19 @@ rede-artesa/
 
 ## 🧪 Testes e qualidade
 
-Nesta fase, a verificação é `npm run lint` e `npm run build`. Ainda não há testes automatizados. Eles entram na Fase 2, começando por autenticação e permissões (políticas de RLS), que são o que protege os dados das usuárias. O esquema que essas políticas vão proteger está no [ADR 0002](./docs/adr/0002-modelo-dados.md).
+Cada pull request roda a verificação automática no GitHub Actions. Localmente, os mesmos passos são:
+
+| Comando                | O que confere                                  |
+| ---------------------- | ---------------------------------------------- |
+| `npm run lint`         | Estilo e erros comuns de JavaScript/TypeScript |
+| `npm run typecheck`    | Tipos do TypeScript                            |
+| `npm test`             | Testes automatizados (ver abaixo)              |
+| `npm run format:check` | Formatação, sem alterar arquivos               |
+| `npm run build`        | Compilação de todas as rotas                   |
+
+`npm run format` reescreve os arquivos no formato do Prettier.
+
+Os testes hoje cobrem a validação pura da lista de espera, em `tests/`. Os testes que importam mais — autenticação e permissões (políticas de RLS), que são o que protege os dados das usuárias — entram na Fase 2. O esquema que essas políticas vão proteger está no [ADR 0002](./docs/adr/0002-modelo-dados.md).
 
 ## 🤝 Como contribuir
 
